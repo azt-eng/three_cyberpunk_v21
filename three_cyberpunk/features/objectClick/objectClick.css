@@ -1,0 +1,117 @@
+/* ─── objectClick.css ─────────────────────────────────────────────────────── */
+
+#canvas { cursor: crosshair; }
+#canvas.hovering-object { cursor: pointer; }
+#canvas.zooming { cursor: wait; pointer-events: none; }
+
+/* Ripple au clic */
+.click-ripple {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border: 2px solid #00ffff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  animation: ripple-expand 0.4s ease-out forwards;
+  pointer-events: none;
+  z-index: 100;
+}
+@keyframes ripple-expand {
+  to { transform: translate(-50%, -50%) scale(3); opacity: 0; }
+}
+
+/* Badge de survol */
+#interaction-badge {
+  position: fixed;
+  padding: 5px 14px;
+  background: rgba(0, 0, 0, 0.85);
+  border: 1px solid #00ffff;
+  color: #00ffff;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 200;
+  white-space: nowrap;
+}
+#interaction-badge.visible { opacity: 1; }
+
+/* ── Bouton FERMER ✕ ─────────────────────────────────────────────────────── */
+#close-focus-btn {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  background: #ff0077;
+  border: none;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: bold;
+  font-family: 'Courier New', monospace;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 600;
+  border-radius: 4px;
+  box-shadow: 0 0 20px rgba(255, 0, 119, 0.6);
+  transition: transform 0.15s;
+  animation: btn-pulse-red 2s ease-in-out infinite;
+}
+#close-focus-btn:hover {
+  transform: scale(1.08);
+  animation: none;
+  box-shadow: 0 0 35px rgba(255, 0, 119, 0.9);
+}
+#close-focus-btn.visible { display: flex; }
+
+@keyframes btn-pulse-red {
+  0%, 100% { box-shadow: 0 0 20px rgba(255,0,119,0.6); }
+  50%       { box-shadow: 0 0 35px rgba(255,0,119,0.9); }
+}
+
+
+
+
+/* ── Prompt "Cliquez pour reprendre" — version améliorée ─────────────────── */
+/* ── Bouton reprendre FPS ─────────────────────────────────────────────────── */
+#fps-resume-prompt {
+  position: fixed;
+  bottom: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 40px;
+  background: #00ffff;
+  border: none;
+  color: #000000;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  z-index: 600;
+  display: none;
+  border-radius: 4px;
+  box-shadow: 0 0 24px rgba(0,255,255,0.6), 0 4px 14px rgba(0,0,0,0.5);
+  animation: fps-btn-appear 0.25s ease both, fps-btn-pulse 2s 0.3s ease-in-out infinite;
+  transition: transform 0.15s;
+}
+#fps-resume-prompt.visible { display: block; }
+#fps-resume-prompt:hover {
+  transform: translateX(-50%) scale(1.05);
+  animation: none;
+  box-shadow: 0 0 36px rgba(0,255,255,0.9);
+}
+@keyframes fps-btn-appear {
+  from { opacity: 0; transform: translateX(-50%) translateY(8px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+@keyframes fps-btn-pulse {
+  0%, 100% { box-shadow: 0 0 18px rgba(0,255,255,0.5); }
+  50%       { box-shadow: 0 0 32px rgba(0,255,255,0.9); }
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYBERPUNK STATION</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- UI Overlay -->
+  <div id="ui-overlay">
+    <div id="header">
+      <span class="bracket">[</span>
+      CYBERPUNK_STATION
+      <span class="bracket">]</span>
+    </div>
+
+    <div id="loader-screen">
+      <div id="loader-box">
+        <div class="loader-title">INITIALISATION SYSTÈME</div>
+        <div id="loader-bar-wrap">
+          <div id="loader-bar"></div>
+        </div>
+        <div id="loader-percent">0%</div>
+        <div id="loader-status">Chargement des assets...</div>
+      </div>
+    </div>
+
+    <div id="controls-hint">
+      <span>ZQSD Déplacer</span>
+      <span>🖱 Clic gauche Verrouiller</span>
+      <span>🖱 Clic droit Tourner</span>
+    </div>
+
+    <div id="scanline"></div>
+  </div>
+
+  <!-- Indicateur de mode (hors overlay pour le z-index) -->
+  <div id="mode-indicator" class="interact"></div>
+
+  <!-- Canvas Three.js -->
+  <canvas id="canvas"></canvas>
+  <div id="curseur"></div>
+
+  <script type="module" src="main.js"></script>
+
+  <script>
+    // Met à jour l'indicateur de mode quand le pointer lock change
+    document.addEventListener('pointerlockchange', () => {
+      const el = document.getElementById('mode-indicator');
+      if (!el) return;
+      if (document.pointerLockElement) {
+        el.className = 'fps';
+      } else {
+        el.className = 'interact';
+      }
+    });
+  </script>
+</body>
+</html>
