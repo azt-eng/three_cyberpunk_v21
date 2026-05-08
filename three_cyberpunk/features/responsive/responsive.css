@@ -1,0 +1,266 @@
+/* =============================================================================
+   responsive.css — Adaptation de l'interface à toutes les tailles d'écran
+   =============================================================================
+   
+   BREAKPOINTS
+     Mobile      : < 480px
+     Tablette    : 480px – 768px
+     Desktop     : > 768px (styles de base dans chaque feature CSS)
+   
+   Ce fichier ne redéfinit que les valeurs qui changent selon la taille d'écran.
+   Il est importé dans main.js après tous les autres styles.
+   
+   ============================================================================= */
+
+
+/* =============================================================================
+   MOBILE — < 480px
+   ============================================================================= */
+@media (max-width: 480px) {
+
+  /* ── Header ─────────────────────────────────────────────────────────────── */
+  #header {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+
+  /* ── Hints navigation ───────────────────────────────────────────────────── */
+  #controls-hint {
+    display: none; /* trop petit pour être lisible */
+  }
+
+  #mode-indicator {
+    font-size: 8px;
+  }
+
+  /* ── Landing page TV ────────────────────────────────────────────────────── */
+  #tv-broadcast-bar {
+    padding: 6px 10px;
+  }
+
+  #tv-channel-num {
+    display: none;
+  }
+
+  #tv-signal-bars {
+    display: none;
+  }
+
+  #tv-main-title {
+    font-size: clamp(24px, 10vw, 38px);
+    letter-spacing: 0.06em;
+  }
+
+  #tv-tagline {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+
+  #btn-play {
+    padding: 12px 36px;
+    font-size: 13px;
+  }
+
+  .btn-secondary {
+    padding: 8px 20px;
+    font-size: 9px;
+  }
+
+  #tv-lower-content {
+    padding: 7px 12px;
+  }
+
+  #tv-show-meta {
+    display: none;
+  }
+
+  #tv-ticker-content {
+    font-size: 9px;
+  }
+
+  /* ── Panneau cartes ─────────────────────────────────────────────────────── */
+  #card-game-panel {
+    height: 190px;
+  }
+
+  #card-game-instruction {
+    font-size: 8px;
+  }
+
+  /* ── Cartes ─────────────────────────────────────────────────────────────── */
+  .game-card {
+    width: 88px;
+    height: 112px;
+  }
+
+  .card-icon {
+    font-size: 18px;
+  }
+
+  .card-label {
+    font-size: 8px;
+  }
+
+  /* ── Zone de dépôt ──────────────────────────────────────────────────────── */
+  #drop-zone {
+    width: 180px;
+    height: 180px;
+  }
+
+  /* ── Carte d'info (flip card) ───────────────────────────────────────────── */
+  #flip-card-wrapper {
+    width: min(320px, 94vw);
+  }
+
+  .flip-back-title { font-size: 14px; }
+  .flip-back-year  { font-size: 10px; }
+  .flip-back-desc  { font-size: 11px; }
+
+  #continue-btn {
+    padding: 11px 28px;
+    font-size: 12px;
+  }
+
+  /* ── Bouton ✕ et reprendre ──────────────────────────────────────────────── */
+  #close-focus-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+    top: 16px;
+    right: 16px;
+  }
+
+  #fps-resume-prompt {
+    padding: 12px 28px;
+    font-size: 12px;
+    bottom: 32px;
+  }
+
+  /* ── Compteur ───────────────────────────────────────────────────────────── */
+  #progress-counter {
+    font-size: 10px;
+    padding: 4px 10px;
+  }
+
+  /* ── Bouton mute musique ─────────────────────────────────────────────────── */
+  #music-mute-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+    bottom: 14px;
+    left: 14px;
+  }
+
+  /* ── Écran de victoire ──────────────────────────────────────────────────── */
+  .victory-main-title {
+    font-size: clamp(22px, 8vw, 36px);
+  }
+
+  .victory-merci {
+    font-size: 12px;
+  }
+
+  .victory-sub {
+    font-size: 9px;
+  }
+
+  #btn-rejouer {
+    padding: 11px 32px;
+    font-size: 12px;
+  }
+}
+
+
+/* =============================================================================
+   TABLETTE — 480px à 768px
+   ============================================================================= */
+@media (min-width: 480px) and (max-width: 768px) {
+
+  /* ── Header ─────────────────────────────────────────────────────────────── */
+  #header {
+    font-size: 11px;
+  }
+
+  /* ── Landing page ───────────────────────────────────────────────────────── */
+  #tv-main-title {
+    font-size: clamp(28px, 7vw, 48px);
+  }
+
+  #tv-show-meta {
+    font-size: 9px;
+  }
+
+  /* ── Panneau cartes ─────────────────────────────────────────────────────── */
+  #card-game-panel {
+    height: 205px;
+  }
+
+  .game-card {
+    width: 100px;
+    height: 128px;
+  }
+
+  /* ── Zone de dépôt ──────────────────────────────────────────────────────── */
+  #drop-zone {
+    width: 220px;
+    height: 220px;
+  }
+
+  /* ── Carte d'info ───────────────────────────────────────────────────────── */
+  #flip-card-wrapper {
+    width: min(400px, 90vw);
+  }
+
+  /* ── Compteur ───────────────────────────────────────────────────────────── */
+  #progress-counter {
+    font-size: 11px;
+  }
+}
+
+
+/* =============================================================================
+   PAYSAGE MOBILE (hauteur < 500px)
+   ============================================================================= */
+@media (max-height: 500px) {
+
+  /* Landing page : on compacte la TV */
+  #tv-lower-third {
+    display: none;
+  }
+
+  #tv-content {
+    gap: 20px;
+  }
+
+  #tv-main-title {
+    font-size: clamp(20px, 5vh, 34px);
+  }
+
+  /* Panneau cartes plus compact */
+  #card-game-panel {
+    height: 160px;
+  }
+
+  .game-card {
+    width: 82px;
+    height: 104px;
+  }
+
+  /* Flip card plus petite */
+  #flip-card-wrapper {
+    width: min(340px, 80vw);
+  }
+
+  .flip-card-back {
+    max-height: 60vh;
+  }
+
+  /* Victoire compacte */
+  .victory-title-block {
+    gap: 4px;
+  }
+
+  .victory-separator {
+    display: none;
+  }
+}

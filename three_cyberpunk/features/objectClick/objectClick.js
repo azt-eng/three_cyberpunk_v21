@@ -117,6 +117,17 @@ export function initObjectClick(cam, rend, objets) {
     window._inspectionMode     = false;
     renderer.domElement.requestPointerLock();
   });
+
+  // Quand le pointer lock est perdu via Échap (hors inspection),
+  // on réaffiche le prompt pour que le joueur puisse reprendre le FPS
+  document.addEventListener('pointerlockchange', () => {
+    const lockPerdu   = !document.pointerLockElement;
+    const sortieEchap = lockPerdu && !window._inspectionMode && etatActuel === ETATS.IDLE;
+    if (sortieEchap) {
+      promptFPS.textContent = '▶ Reprendre';
+      promptFPS.classList.add('visible');
+    }
+  });
 }
 
 export function setFPSMode(fps) {
@@ -211,10 +222,12 @@ function demarrerApproche(objet) {
   rotationOrigine.copy(objet.rotation);
   objetPosDepart.copy(objetPosOrigine);
 
-  // Calcule la position cible : DISTANCE_OBJET devant la caméra
+  // Calcule la position cible devant la caméra
+  // Utilise zoomDistance défini dans assets.js si disponible, sinon la valeur par défaut
+  const distanceCible = objet.userData.zoomDistance ?? DISTANCE_OBJET;
   const dir = new THREE.Vector3();
   camera.getWorldDirection(dir);
-  objetPosCible.copy(camera.position).addScaledVector(dir, DISTANCE_OBJET);
+  objetPosCible.copy(camera.position).addScaledVector(dir, distanceCible);
 
   if (document.pointerLockElement) document.exitPointerLock();
   renderer.domElement.classList.add('zooming');

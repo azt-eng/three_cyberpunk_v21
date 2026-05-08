@@ -85,15 +85,25 @@ const CONTENU_MODALES = {
 
       <strong>Univers couverts</strong>
       Jeux vidéo · Films · Séries · Mangas · Animés.
-      De Blade Runner à NieR:Automata, de Ghost in the Shell à Akira.
+      De Blade Runner à NieR:Automata en passant par Cyberpunk 2077.
 
       <strong>Technologie</strong>
       Construit avec Three.js · WebGL · Vite.
       Modèles 3D chargés en GLTF/DRACO.
 
       <strong>Contact</strong>
-      Une question ? Une suggestion ?
-      Retrouvez-nous sur nos réseaux.
+      nous sommes 4 étudiants en informatique : <br>
+      - Karifala Coulibaly est le Chef de projet et responsable du game design <br>
+      - Tony Chhem est en charge de la Modélisation 3D <br>
+      - Juldonnis Razafimanazato est en charge de la Recherche et du Design <br>
+      - Younes Ziane est charge de l'experience utilisateur et des tests. <br>
+      <br>
+      Retrouvez-nous sur nos réseaux :<br>
+      Karifala Coulibaly: <a href="https://www.linkedin.com/in/karifala-coulibaly-1b8191254/" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/in/karifala-coulibaly-1b8191254/</a> <br>
+      Tony Chhem :<a href="https://www.linkedin.com/in/tony-chhem-etudiant/" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/in/tony-chhem-etudiant/</a>  <br>
+      Juldonnis Razafimanazato: <a href="https://www.linkedin.com/in/juldonnis-razafimanazato-179372395/" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/in/juldonnis-razafimanazato-179372395/</a> <br>
+      Younes Ziane: <a href="https://www.linkedin.com/in/younes-ziane-585224251/" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/in/younes-ziane-585224251/</a> <br>
+
     `
   }
 };
@@ -104,7 +114,7 @@ const CONTENU_MODALES = {
 // =============================================================================
 
 const ecranTV = document.createElement('div');
-ecranTV.id    = 'tv-outer';
+ecranTV.id = 'tv-outer';
 ecranTV.innerHTML = `
   <div id="tv-bezel">
     <div id="tv-screen">
@@ -188,16 +198,16 @@ document.body.appendChild(ecranTV);
 // RÉFÉRENCES DOM
 // =============================================================================
 
-const btnJouer       = ecranTV.querySelector('#btn-play');
-const btnRegles      = ecranTV.querySelector('#btn-regles');
-const btnApropos     = ecranTV.querySelector('#btn-apropos');
-const modalOverlay   = ecranTV.querySelector('#tv-modal-overlay');
-const modalTitre     = ecranTV.querySelector('#modal-title');
-const modalCorps     = ecranTV.querySelector('#modal-body');
-const modalFermer    = ecranTV.querySelector('#modal-close');
+const btnJouer = ecranTV.querySelector('#btn-play');
+const btnRegles = ecranTV.querySelector('#btn-regles');
+const btnApropos = ecranTV.querySelector('#btn-apropos');
+const modalOverlay = ecranTV.querySelector('#tv-modal-overlay');
+const modalTitre = ecranTV.querySelector('#modal-title');
+const modalCorps = ecranTV.querySelector('#modal-body');
+const modalFermer = ecranTV.querySelector('#modal-close');
 const titrePrincipal = ecranTV.querySelector('#tv-main-title');
-const horlogeEl      = ecranTV.querySelector('#tv-clock');
-const tickerEl       = ecranTV.querySelector('#tv-ticker-content');
+const horlogeEl = ecranTV.querySelector('#tv-clock');
+const tickerEl = ecranTV.querySelector('#tv-ticker-content');
 
 
 // =============================================================================
@@ -226,8 +236,8 @@ export function initLandingPage() {
   setInterval(declencherGlitch, 3800 + Math.random() * 2000);
 
   // Boutons
-  btnJouer.addEventListener('click',   onClicJouer);
-  btnRegles.addEventListener('click',  () => ouvrirModal('regles'));
+  btnJouer.addEventListener('click', onClicJouer);
+  btnRegles.addEventListener('click', () => ouvrirModal('regles'));
   btnApropos.addEventListener('click', () => ouvrirModal('apropos'));
   modalFermer.addEventListener('click', fermerModal);
   modalOverlay.addEventListener('click', (e) => {
@@ -245,9 +255,9 @@ export function initLandingPage() {
 function demarrerHorloge() {
   function mettreAJour() {
     const now = new Date();
-    const hh  = String(now.getHours()).padStart(2, '0');
-    const mm  = String(now.getMinutes()).padStart(2, '0');
-    const ss  = String(now.getSeconds()).padStart(2, '0');
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const ss = String(now.getSeconds()).padStart(2, '0');
     horlogeEl.textContent = `${hh}:${mm}:${ss}`;
   }
   mettreAJour();
@@ -321,9 +331,9 @@ function onAnimationSortieTerminee() {
 // =============================================================================
 
 function ouvrirModal(cle) {
-  const contenu       = CONTENU_MODALES[cle];
+  const contenu = CONTENU_MODALES[cle];
   modalTitre.textContent = contenu.titre;
-  modalCorps.innerHTML   = contenu.corps;
+  modalCorps.innerHTML = contenu.corps;
   modalOverlay.classList.add('visible');
 }
 

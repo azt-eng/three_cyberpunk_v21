@@ -60,7 +60,8 @@ export const sceneConfig = {
             pos: [-5.56, -2, -1.24],
             scale: [0.7, 0.7, 0.7],
             rotY: 0.2,
-            interact: true
+            interact: true,
+            zoomDistance: 7.5  // objet long — on le garde à distance
         },
         {
             name: 'buster_sword',
@@ -69,7 +70,8 @@ export const sceneConfig = {
             scale: [0.02, 0.02, 0.02],
             rotY: 0,
             rotX: 0,
-            interact: true
+            interact: true,
+            zoomDistance: 7.5  // grande épée — on augmente la distance
         },
         {
             name: 'dominator',

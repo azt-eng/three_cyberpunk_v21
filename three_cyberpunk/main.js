@@ -43,6 +43,9 @@ import { initObjectClick, updateObjectClick, setFPSMode } from './features/objec
 import { initCardGame }                                 from './features/cardGame/cardGame.js';
 import { initSuccessAnimation }                         from './features/successAnimation/successAnimation.js';
 import { initVictoryScreen }                            from './features/victoryScreen/victoryScreen.js';
+import { initMusic }                                    from './features/music/music.js';
+import './features/music/music.css';
+import './features/responsive/responsive.css';
 
 
 // =============================================================================
@@ -130,6 +133,9 @@ sceneConfig.models.forEach(modelConfig => {
       if (modelConfig.interact) {
         model.userData.isInteractable = true;
         model.userData.name           = modelConfig.name;
+        if (modelConfig.zoomDistance !== undefined) {
+          model.userData.zoomDistance = modelConfig.zoomDistance;
+        }
         interactableObjects.push(model);
       }
 
@@ -165,6 +171,7 @@ window.addEventListener('gameStart', () => {
   initCardGame();
   initSuccessAnimation();
   initVictoryScreen();
+  initMusic();
 
   marcheRef = marche;
   mursRef   = murs;
