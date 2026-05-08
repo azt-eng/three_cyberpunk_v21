@@ -26,7 +26,7 @@
 // Les pistes jouent dans l'ordre, puis recommencent depuis le début.
 
 const PLAYLIST = [
-  'audio/Cyberpunk (2).mp3'
+  'audio/Cyberpunk (3).mp3'
 ];
 
 const VOLUME_DEPART = 0.4;
